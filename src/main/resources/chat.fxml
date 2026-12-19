@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.shape.SVGPath?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vn.thitham.Controller" prefWidth="940" prefHeight="620" stylesheets="@theme.css">
+  <left>
+    <VBox prefWidth="288" spacing="9" styleClass="rail">
+      <HBox alignment="CENTER_LEFT" spacing="12">
+        <StackPane styleClass="logo" prefWidth="42" prefHeight="42">
+          <SVGPath content="M0 10 L0 15 M6 5 L6 20 M12 0 L12 25 M18 6 L18 19 M24 10 L24 15" styleClass="wave"/>
+        </StackPane>
+        <Label text="Thì Thầm" styleClass="brand"/>
+      </HBox>
+      <Region prefHeight="8"/>
+      <VBox spacing="7" fx:id="profile">
+        <Label text="Tên hiển thị"/>
+        <TextField fx:id="name" promptText="Nhập tên của bạn"/>
+        <Label text="Địa chỉ mạng của bạn" styleClass="topGap"/>
+        <ComboBox fx:id="address" maxWidth="Infinity" promptText="Chọn mạng"/>
+        <CheckBox fx:id="visibleLan" text="Cho phép tìm thấy trên LAN"/>
+        <Button fx:id="host" text="Tạo phòng riêng" maxWidth="Infinity" onAction="#create" styleClass="primary"/>
+      </VBox>
+      <Label text="Mã mời" fx:id="codeLabel" styleClass="topGap"/>
+      <TextField fx:id="code" promptText="Dán mã mời để tham gia" onAction="#join"/>
+      <Button fx:id="join" maxWidth="Infinity" text="Tham gia phòng" onAction="#join" styleClass="secondary"/>
+      <VBox fx:id="details" visible="false" managed="false" spacing="10">
+        <Label text="TRONG PHÒNG" styleClass="muted"/>
+        <Label fx:id="localName" text="Bạn"/>
+        <Label fx:id="remoteName" text="Người tham gia"/>
+        <Region prefHeight="8"/>
+        <Label text="KẾT NỐI" styleClass="muted"/>
+        <Label text="Trực tiếp giữa hai máy"/>
+        <Label text="Tin nhắn · TCP / TLS 1.3" styleClass="green"/>
+        <Label text="Thoại · UDP / AES-GCM" styleClass="green"/>
+        <Region prefHeight="12"/>
+      </VBox>
+      <Button fx:id="leave" maxWidth="Infinity" text="Rời phòng" onAction="#leave" styleClass="danger" visible="false" managed="false"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Label fx:id="hint" text="Chỉ chia sẻ mã mời qua kênh riêng tư mà bạn tin cậy." styleClass="muted" wrapText="true"/>
+    </VBox>
+  </left>
+  <center>
+    <BorderPane styleClass="body">
+      <top>
+        <VBox>
+          <HBox alignment="CENTER_LEFT" spacing="10" styleClass="bar">
+            <StackPane styleClass="avatar" prefWidth="44" prefHeight="44">
+              <Label fx:id="initial" text="?" styleClass="letter"/>
+            </StackPane>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+              <Label fx:id="peer" text="Phòng riêng" styleClass="peer"/>
+              <Label fx:id="status" text="Chưa kết nối" styleClass="caption"/>
+            </VBox>
+            <Button fx:id="call" text="Gọi thoại" onAction="#dial" disable="true" styleClass="secondary"/>
+          </HBox>
+          <HBox fx:id="callBar" styleClass="callBar" spacing="8" alignment="CENTER_LEFT" managed="false" visible="false">
+            <Label fx:id="callInfo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button fx:id="accept" text="Nghe máy" onAction="#answer" styleClass="primary"/>
+            <Button fx:id="mute" text="Tắt mic" onAction="#toggleMic" styleClass="secondary"/>
+            <Button fx:id="end" text="Kết thúc" onAction="#hangUp" styleClass="danger"/>
+          </HBox>
+        </VBox>
+      </top>
+      <center>
+        <StackPane>
+          <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER">
+            <VBox fx:id="messages" spacing="10" styleClass="messages"/>
+          </ScrollPane>
+          <Label fx:id="waiting" visible="false" managed="false" styleClass="sub" textAlignment="CENTER"/>
+          <VBox fx:id="welcome" spacing="13" alignment="CENTER">
+            <StackPane styleClass="art" maxWidth="92" minHeight="92" maxHeight="92">
+              <SVGPath styleClass="bubbleIcon" content="M 3 16 Q3 3 16 3 H34 Q47 3 47 16 V24 Q47 37 34 37 H22 L11 45 L12 36 Q3 34 3 24 Z"/>
+              <SVGPath styleClass="pulse" translateY="-4" content="M0 9 V12 M6 5 V16 M12 0 V21 M18 5 V16 M24 9 V12"/>
+            </StackPane>
+            <Label text="Chỉ hai người trong phòng" styleClass="headline"/>
+            <Label text="Tạo phòng và gửi mã mời cho người kia,&#10;hoặc nhập mã bạn nhận được để bắt đầu." textAlignment="CENTER" styleClass="sub"/>
+            <Region prefHeight="5"/>
+            <Button fx:id="search" text="Tìm người trong LAN" onAction="#findUsers" styleClass="secondary"/>
+            <Label fx:id="found" text="Chỉ hiện người đang chờ và cho phép tìm thấy." styleClass="caption" wrapText="true" maxWidth="420" textAlignment="CENTER"/>
+            <HBox fx:id="results" visible="false" managed="false" alignment="CENTER" spacing="7">
+              <ComboBox fx:id="users" promptText="Chọn người đang chờ" prefWidth="315" maxWidth="315"/>
+              <Button text="Bỏ chọn" styleClass="secondary" onAction="#clearSearch"/>
+            </HBox>
+          </VBox>
+        </StackPane>
+      </center>
+      <bottom>
+        <HBox fx:id="compose" alignment="CENTER" spacing="12" styleClass="composer" disable="true">
+          <TextField fx:id="draft" promptText="Nhập tin nhắn…" onAction="#send" HBox.hgrow="ALWAYS"/>
+          <Button text="Gửi" onAction="#send" styleClass="primary" prefWidth="80"/>
+        </HBox>
+      </bottom>
+    </BorderPane>
+  </center>
+</BorderPane>
+
