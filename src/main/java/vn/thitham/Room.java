@@ -8,7 +8,8 @@ import java.util.function.Consumer;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class Room implements AutoCloseable {
-    enum Type { TEXT, CALL, ACCEPT, END, PING }
+    enum Type { TEXT, CALL, ACCEPT, END, PING, CHAT, NOTE_PART, NOTE, RECALL, DELIVERED, SEEN, TYPING, AVATAR,
+        FRIEND, FRIEND_OK, FRIEND_NO, FILE_OFFER, FILE_NEXT, FILE_DATA, FILE_HASH, FILE_OK, FILE_CANCEL }
     record Frame(Type type, byte[] data) {
         String text() { return new String(data, UTF_8); }
     }
@@ -90,11 +91,21 @@ final class Room implements AutoCloseable {
         boolean valid = switch (type) {
             case CALL, ACCEPT -> size == VoiceUdp.OFFER_SIZE;
             case TEXT -> size > 0 && size <= 8192;
-            case END, PING -> size == 0;
+            case END, PING, FRIEND, FRIEND_OK, FRIEND_NO -> size == 0;
+            case CHAT -> size > 16 && size <= 8208;
+            case NOTE_PART -> size == 32000;
+            case NOTE -> size > 16 && size <= 32016 && size % 2 == 0;
+            case RECALL, DELIVERED, SEEN, FILE_NEXT, FILE_OK, FILE_CANCEL -> size == 8;
+            case AVATAR -> size == 0 || size == 19200;
+            case TYPING -> size == 1;
+            case FILE_OFFER -> size > 16 && size <= 1040;
+            case FILE_DATA -> size > 8 && size <= 8 + FileTransfer.BLOCK;
+            case FILE_HASH -> size == 40;
         };
         if (!valid) throw new IOException("Khung dữ liệu không hợp lệ");
     }
 
+    String peerIP() { return socket.getInetAddress().getHostAddress(); }
     String protocol() { return socket.getSession().getProtocol(); }
     synchronized void send(Type type, byte[] bytes) throws IOException {
         if (closed) throw new IOException();
@@ -108,7 +119,7 @@ final class Room implements AutoCloseable {
     Frame read() throws IOException {
         int tag = in.readUnsignedByte();
         int size = in.readUnsignedShort();
-        if (tag >= Type.values().length || size > 8192) throw new IOException();
+        if (tag >= Type.values().length) throw new IOException();
         Type type = Type.values()[tag];
         validate(type, size);
         byte[] data = new byte[size];

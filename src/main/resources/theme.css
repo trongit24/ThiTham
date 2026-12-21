@@ -40,3 +40,31 @@
 .rail .check-box .box { -fx-background-color:#e7f4f1; -fx-background-radius:4; }
 .rail .check-box:selected .box { -fx-background-color:#64dfc0; }
 #users { -fx-background-color:white; -fx-border-color:#acd8d2; -fx-border-radius:9; }
+.railScroll,.railScroll > .viewport { -fx-background-color:#142e3f; -fx-padding:0; }
+.rail { -fx-padding:18 19; }
+.brand { -fx-font-size:21px; }
+.rail .letter { -fx-text-fill:#14645d; }
+.small { -fx-padding:6 11; -fx-font-size:13px; }
+.composer { -fx-padding:10 18 14 18; }
+.bubble { -fx-padding:9 14 7 14; }
+.bubble .label { -fx-font-size:15px; }
+.mine .label, .mine .inline { -fx-text-fill:white; }
+.bubble .receipt, .bubble .quote { -fx-font-size:12px; -fx-opacity:.84; }
+.inline { -fx-background-color:transparent; -fx-padding:1 0; -fx-font-size:12px; -fx-text-fill:#087467; }
+.inline:hover { -fx-underline:true; }
+.withdrawn .label { -fx-font-style:italic; -fx-text-fill:#648096; }
+.emoji { -fx-font-family:"Segoe UI Emoji"; -fx-font-size:20px; -fx-background-color:transparent; -fx-padding:5; }
+.emoji:hover { -fx-background-color:#c9eee8; }
+.play { -fx-padding:5 10; -fx-background-color:#d5f5ed; -fx-text-fill:#154952; }
+.progress-bar > .bar { -fx-background-color:#158375; -fx-padding:3; }
+.dark,.dark .body,.dark .scroll-pane,.dark .scroll-pane > .viewport { -fx-background-color:#101e2b; }
+.dark .rail,.dark .railScroll > .viewport { -fx-background-color:#0b1925; }
+.dark .composer,.dark .bar,.dark .callBar { -fx-background-color:#20384a; -fx-border-color:#293f4e; }
+.dark .label { -fx-text-fill:#eef8ff; }
+.dark .caption,.dark .sub,.dark .notice,.dark .withdrawn .label { -fx-text-fill:#bbcfdb; }
+.dark .avatar,.dark .art,.dark .secondary { -fx-background-color:#254f56; -fx-text-fill:#c3fff2; }
+.dark .letter,.dark .inline { -fx-text-fill:#89f4df; }
+.dark .text-field,.dark .combo-box,.dark #users { -fx-background-color:#253f54; -fx-text-fill:white; -fx-prompt-text-fill:#b5c7d7; }
+.dark .combo-box > .list-cell { -fx-text-fill:white; }
+
+.dark .theirs { -fx-background-color:#20384a; }
